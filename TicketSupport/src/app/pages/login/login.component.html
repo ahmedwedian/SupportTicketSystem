@@ -1,0 +1,25 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="form" [class.is-loading]="loading">
+  <label>
+    <input type="text" formControlName="email" placeholder=" " />
+    <span>Email</span>
+  </label>
+  <label>
+    <input type="password" formControlName="password" placeholder=" " />
+    <span>Password</span>
+  </label>
+
+  <button type="submit" [disabled]="form.invalid || loading">
+    <ng-container *ngIf="loading; else btnText">
+      <span class="btn-spinner" aria-hidden="true"></span>
+      <span class="btn-loading-text">Signing in…</span>
+    </ng-container>
+    <ng-template #btnText>Login</ng-template>
+  </button>
+
+  <div class="error" *ngIf="error">{{ error }}</div>
+</form>
+
+<!-- Blocking overlay (kept below CDK dialog z-index) -->
+<div *ngIf="loading" class="overlay" role="status" aria-live="polite" aria-label="Loading">
+  <div class="spinner"></div>
+</div>

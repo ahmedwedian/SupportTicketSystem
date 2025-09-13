@@ -1,0 +1,46 @@
+<h2>Ticket {{ id }}</h2>
+<p class="msg" *ngIf="message">{{ message }}</p>
+<p class="error" *ngIf="error">{{ error }}</p>
+
+<section class="comments">
+  <h3>Comments</h3>
+  <div class="item" *ngFor="let c of comments">
+    <pre>{{ c | json }}</pre>
+  </div>
+
+  <textarea [(ngModel)]="text" placeholder="Write a comment..." [disabled]="loading"></textarea>
+  <button (click)="addComment()" [disabled]="loading || !text.trim()">
+    <ng-container *ngIf="loading; else addText">
+      <span class="btn-spinner" aria-hidden="true"></span>
+      <span class="btn-loading-text">Adding…</span>
+    </ng-container>
+    <ng-template #addText>Add Comment</ng-template>
+  </button>
+</section>
+
+<section class="attach">
+  <h3>Attachments</h3>
+  <input type="file" (change)="onFile($event)" [disabled]="loading" />
+  <button (click)="upload()" [disabled]="loading || !file">
+    <ng-container *ngIf="loading; else upText">
+      <span class="btn-spinner" aria-hidden="true"></span>
+      <span class="btn-loading-text">Uploading…</span>
+    </ng-container>
+    <ng-template #upText>Upload</ng-template>
+  </button>
+</section>
+
+<section class="close">
+  <button (click)="closeTicket()" [disabled]="loading">
+    <ng-container *ngIf="loading; else closeText">
+      <span class="btn-spinner" aria-hidden="true"></span>
+      <span class="btn-loading-text">Closing…</span>
+    </ng-container>
+    <ng-template #closeText>Close Ticket (Employee)</ng-template>
+  </button>
+</section>
+
+<!-- Blocking overlay (kept below CDK dialog z-index) -->
+<div *ngIf="loading" class="overlay" role="status" aria-live="polite" aria-label="Loading">
+  <div class="spinner"></div>
+</div>

@@ -1,0 +1,13 @@
+<h2>Manager Statistics</h2>
+
+<div class="actions">
+  <button type="button" (click)="load()" [disabled]="loading">Reload</button>
+</div>
+
+<div class="error" *ngIf="error">{{ error }}</div>
+<pre *ngIf="data">{{ data | json }}</pre>
+
+<!-- Loading overlay -->
+<div *ngIf="loading" class="overlay" role="status" aria-live="polite" aria-label="Loading">
+  <div class="spinner"></div>
+</div>

@@ -1,0 +1,103 @@
+<!-- tickets.component.html (full template) -->
+<h2>Tickets</h2>
+
+<form [formGroup]="filterForm" (ngSubmit)="search()" class="filters">
+  <label>
+    Status
+    <select formControlName="status">
+      <option [ngValue]="null">Any</option>
+      <option [ngValue]="TicketStatus.New">New</option>
+      <option [ngValue]="TicketStatus.InProgress">In Progress</option>
+      <option [ngValue]="TicketStatus.Resolved">Resolved</option>
+      <option [ngValue]="TicketStatus.Closed">Closed</option>
+    </select>
+  </label>
+
+  <label>
+    Employee ID
+    <input formControlName="assignedEmployeeId" placeholder=" " />
+  </label>
+
+  <label>
+    Client ID
+    <input formControlName="clientId" placeholder=" " />
+  </label>
+
+  <label>
+    From
+    <input type="date" formControlName="fromDate" />
+  </label>
+
+  <label>
+    To
+    <input type="date" formControlName="toDate" />
+  </label>
+
+  <button type="submit">Search</button>
+  <a routerLink="/tickets/new" class="new-btn">+ New Ticket</a>
+</form>
+
+<!-- Loading -->
+<div *ngIf="loading">
+  <!-- Optional skeletons -->
+  <div class="tickets-skeleton">
+    <div class="ticket-skeleton" *ngFor="let _ of [0,1,2,3,4,5]"></div>
+  </div>
+</div>
+
+<!-- Error -->
+<div class="error" *ngIf="error">{{ error }}</div>
+
+<!-- Card Grid -->
+<div class="tickets-grid" *ngIf="!loading && results?.length; else emptyState">
+  <article class="ticket-card" *ngFor="let t of results">
+    <header class="ticket-head">
+      <div class="left">
+        <span class="badge" [ngClass]="statusClass(t.status)">
+          {{ statusLabel(t.status) }}
+        </span>
+      </div>
+      <div class="right id">#{{ (t.id || t.ticketId) | slice:0:8 }}</div>
+    </header>
+
+    <h3 class="title">
+      {{ t.itemName || t.title || t.subject || ('Ticket ' + (t.id || t.ticketId)) }}
+    </h3>
+
+    <p class="desc">
+      {{ t.troubleDescription || t.description || t.summary || 'No description provided.' }}
+    </p>
+
+    <dl class="meta">
+      <div>
+        <dt>Client</dt>
+        <dd>{{ t.client?.name || t.clientId || '—' }}</dd>
+      </div>
+      <div>
+        <dt>Assignee</dt>
+        <dd>{{ t.assignedEmployee?.name || 'Unassigned' }}</dd>
+      </div>
+      <div>
+        <dt>Created</dt>
+        <dd>{{ (t.createdAt || t.createDate || t.createdOn) | date:'medium' }}</dd>
+      </div>
+      <div *ngIf="(t.attachments?.length || 0) > 0">
+        <dt>Attachments</dt>
+        <dd>{{ t.attachments.length }}</dd>
+      </div>
+    </dl>
+
+    <footer class="actions">
+      <a class="btn" [routerLink]="['/tickets', (t.id || t.ticketId)]" *ngIf="t?.id || t?.ticketId">Open</a>
+      <span class="chip" *ngIf="t.attachments?.length">{{ t.attachments.length }} file(s)</span>
+    </footer>
+  </article>
+</div>
+
+<!-- Empty state -->
+<ng-template #emptyState>
+  <div class="empty">
+    <p>No tickets found.</p>
+    <a routerLink="/tickets/new" class="new-btn">+ New Ticket</a>
+  </div>
+</ng-template>

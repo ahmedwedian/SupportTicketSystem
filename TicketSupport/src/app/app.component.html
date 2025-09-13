@@ -1,0 +1,16 @@
+<nav class="nav">
+  <a routerLink="/tickets" routerLinkActive="active">Tickets</a>
+  <a routerLink="/tickets/new" routerLinkActive="active">New Ticket</a>
+  <a *ngIf="authService.isSupportManager()" routerLink="/manager/assign" routerLinkActive="active">Assign</a>
+  <a *ngIf="authService.isSupportManager()" routerLink="/manager/stats" routerLinkActive="active">Stats</a>
+  <span class="spacer"></span>
+  <div *ngIf="!isAuthenticated">
+    <a routerLink="/login">Login</a> | <a routerLink="/register">Register</a>
+  </div>
+  <div *ngIf="isAuthenticated">
+    <a href="#" (click)="logout($event)">Logout</a>
+  </div>
+</nav>
+<main class="container">
+  <router-outlet></router-outlet>
+</main>

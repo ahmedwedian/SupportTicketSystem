@@ -1,0 +1,38 @@
+<form [formGroup]="form"
+      (ngSubmit)="submit()"
+      class="form"
+      [class.is-loading]="loading">
+
+  <label><input formControlName="fullName" placeholder=" " /><span>Full Name</span></label>
+  <label><input formControlName="email" placeholder=" " /><span>Email</span></label>
+  <label><input type="password" formControlName="password" placeholder=" " /><span>Password</span></label>
+  <label><input formControlName="mobileNumber" placeholder=" " /><span>Mobile</span></label>
+  <label><input formControlName="address" placeholder=" " /><span>Address</span></label>
+  <label><input type="date" formControlName="dateOfBirth" placeholder=" " /><span>DOB</span></label>
+
+  <label>
+    <select formControlName="userType">
+      <option *ngFor="let type of userTypes" [ngValue]="type.value">
+        {{ type.label }}
+      </option>
+    </select>
+    <span>User Type</span>
+  </label>
+
+
+  <button type="submit" [disabled]="form.invalid || loading">
+    <ng-container *ngIf="loading; else btnText">
+      <span class="btn-spinner" aria-hidden="true"></span>
+      <span class="btn-loading-text">Creating…</span>
+    </ng-container>
+    <ng-template #btnText>Create Account</ng-template>
+  </button>
+
+  <p class="ok" *ngIf="ok">✅ Registered! You can now log in.</p>
+  <p class="error" *ngIf="error">{{ error }}</p>
+</form>
+
+<!-- Blocking overlay -->
+<div *ngIf="loading" class="overlay" role="status" aria-live="polite" aria-label="Loading">
+  <div class="spinner"></div>
+</div>

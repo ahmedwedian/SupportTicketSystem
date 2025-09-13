@@ -1,0 +1,7 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="form">
+  <label><input formControlName="itemName" placeholder=" " /><span>Item Name</span></label>
+  <label><textarea formControlName="trroubleDescription" placeholder=" "></textarea><span>Problem Description</span></label>
+  <button type="submit">Create</button>
+  <p class="error" *ngIf="error">{{ error }}</p>
+  <p class="ok" *ngIf="ok">✅ Created.</p>
+</form>

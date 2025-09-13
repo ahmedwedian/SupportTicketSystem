@@ -1,0 +1,20 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="form" [class.is-loading]="loading">
+  <label><input formControlName="ticketId" placeholder=" " /><span>Ticket ID</span></label>
+  <label><input formControlName="employeeId" placeholder=" " /><span>Employee ID</span></label>
+
+  <button type="submit" [disabled]="form.invalid || loading">
+    <ng-container *ngIf="loading; else btnText">
+      <span class="btn-spinner" aria-hidden="true"></span>
+      <span class="btn-loading-text">Assigning…</span>
+    </ng-container>
+    <ng-template #btnText>Assign</ng-template>
+  </button>
+
+  <p class="msg" *ngIf="msg">{{ msg }}</p>
+  <p class="error" *ngIf="err">{{ err }}</p>
+</form>
+
+<!-- Blocking overlay -->
+<div *ngIf="loading" class="overlay" role="status" aria-live="polite" aria-label="Loading">
+  <div class="spinner"></div>
+</div>
